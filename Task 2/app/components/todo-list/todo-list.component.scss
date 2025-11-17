@@ -1,0 +1,486 @@
+$primary-color: #9C27B0;
+$secondary-color: #E91E63;
+$border-color: #eee;
+$text-color: #666;
+$light-text: #999;
+$white: white;
+$shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+$shadow-dark: 0 -2px 10px rgba(0, 0, 0, 0.2);
+$shadow-modal: 0 4px 20px rgba(0, 0, 0, 0.3);
+$transition: all 0.3s;
+$border-radius: 4px;
+$border-radius-large: 8px;
+$border-radius-xl: 16px;
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    position: relative;
+}
+
+.todo-list {
+    flex: 2;
+    background: $white;
+    border-radius: 0px;
+    padding: 20px;
+    box-shadow: $shadow;
+}
+
+.controls {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid $border-color;
+}
+
+.filter-controls {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+
+    label {
+        font-weight: 600;
+    }
+}
+
+.date-separator {
+    color: $light-text;
+    font-weight: bold;
+}
+
+.todo-headers {
+    display: grid;
+    grid-template-columns: 10fr 2fr;
+    align-items: center;
+    padding: 6px 15px;
+    border-bottom: 2px solid #333;
+    margin-bottom: 0;
+    background-color: $white;
+    font-weight: normal;
+    font-size: 14px;
+    color: $text-color;
+}
+
+.todo-header-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.todo-header-date {
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sort-indicator {
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+#todo-items {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.todo-item {
+    display: grid;
+    grid-template-columns: 10fr 2fr;
+    align-items: center;
+    padding: 6px 15px;
+    border: none;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: 0;
+    border-radius: 0;
+    background-color: transparent;
+    transition: $transition;
+
+    &.completed {
+        .todo-desc {
+            text-decoration: line-through;
+            color: $light-text;
+        }
+
+        .todo-date {
+            text-decoration: line-through;
+        }
+    }
+}
+
+.todo-item-name-column {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo-item-date-column {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo-checkbox {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 2px solid #ddd;
+    border-radius: 3px;
+    background-color: $white;
+    transition: all 0.2s;
+
+    &:hover {
+        border-color: $primary-color;
+    }
+
+    &:checked {
+        background-color: $primary-color;
+        border-color: $primary-color;
+    }
+}
+
+.todo-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.todo-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 0.7;
+    }
+}
+
+.todo-desc {
+    font-weight: normal;
+    font-size: 14px;
+    color: $text-color;
+    transition: all 0.2s;
+}
+
+.todo-date {
+    font-size: 0.85em;
+    color: $light-text;
+    text-align: left;
+    flex-shrink: 0;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.delete-btn {
+    background-color: transparent;
+    border: none;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 0.7;
+    }
+}
+
+.add-todo {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#new-todo {
+    flex-grow: 1;
+    padding: 10px;
+}
+
+#add-todo {
+    padding: 10px 20px;
+}
+
+.filters-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 350px;
+    height: 100vh;
+    background: $white;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    overflow-y: auto;
+
+    &.visible {
+        transform: translateX(0);
+    }
+}
+
+.filters-header {
+    background: $primary-color;
+    color: $white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+
+    h2 {
+        margin: 0;
+    }
+}
+
+.close-filters {
+    background: none;
+    border: none;
+    color: $white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.filters-content {
+    padding: 20px;
+}
+
+.filter-section {
+    margin-bottom: 20px;
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    input[type="date"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: $border-radius;
+    }
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+
+    .btn-apply,
+    .btn-reset {
+        flex: 1;
+    }
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+
+    &.visible {
+        display: block;
+    }
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1002;
+
+    &.visible {
+        display: flex;
+    }
+}
+
+.modal-content {
+    background: $white;
+    border-radius: $border-radius-large;
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: $shadow-modal;
+    text-align: center;
+
+    h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    p {
+        font-size: 14px;
+        color: $text-color;
+        margin-bottom: 25px;
+    }
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-confirm {
+    background-color: $secondary-color;
+    padding: 10px 25px;
+    font-weight: bold;
+
+    &:hover {
+        background-color: #c2185b;
+    }
+}
+
+.btn-cancel {
+    background-color: #999;
+    padding: 10px 25px;
+    font-weight: bold;
+
+    &:hover {
+        background-color: #777;
+    }
+}
+
+.edit-sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 400px;
+    height: 100vh;
+    background: $white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+    &.visible {
+        transform: translateX(0);
+    }
+}
+
+.edit-sidebar-header {
+    margin-bottom: 20px;
+    order: -1;
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-save {
+    background-color: $primary-color;
+    padding: 10px 20px;
+    font-weight: bold;
+
+    &:hover {
+        background-color: #7b1fa2;
+    }
+}
+
+.btn-close {
+    background-color: $secondary-color;
+    padding: 10px 20px;
+    font-weight: bold;
+
+    &:hover {
+        background-color: #c2185b;
+    }
+}
+
+.edit-sidebar-content {
+    padding: 0;
+    flex-grow: 1;
+}
+
+.form-group {
+    margin-bottom: 15px;
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 16px;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: $border-radius;
+        min-height: 300px;
+        resize: vertical;
+        font-family: inherit;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .edit-sidebar {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        height: auto;
+        max-height: 80vh;
+        border-radius: $border-radius-xl $border-radius-xl 0 0;
+        box-shadow: $shadow-dark;
+        z-index: 1001;
+        transform: translateY(100%);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .edit-sidebar.visible {
+        transform: translateY(0);
+    }
+    
+    .filters-panel {
+        width: 100%;
+        height: 100vh;
+        transform: translateX(-100%);
+    }
+    
+    .filters-panel.visible {
+        transform: translateX(0);
+    }
+}

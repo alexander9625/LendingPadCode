@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Todo List</h1>
+        </header>
+        
+        <div class="main-content">
+            <div class="todo-list">
+                <div class="controls">
+                    <div class="filter-controls">
+                        <input type="date" id="filter-date">
+                        <button id="apply-filter">Filter by Date</button>
+                        <button id="clear-filter">Clear Filter</button>
+                    </div>
+                    <div class="sort-controls">
+                        <button id="sort-desc">Sort by Description</button>
+                        <button id="sort-date">Sort by Date</button>
+                    </div>
+                </div>
+                <ul id="todo-items">
+                    <!-- Todo items will be added here by JavaScript -->
+                </ul>
+                <div class="add-todo">
+                    <input type="text" id="new-todo" placeholder="Add a new todo...">
+                    <button id="add-todo">Add</button>
+                </div>
+            </div>
+            
+            <div class="sidebar" id="edit-sidebar">
+                <div class="sidebar-content">
+                    <h3>Edit Todo</h3>
+                    <input type="text" id="edit-todo" placeholder="Edit todo...">
+                    <div class="sidebar-buttons">
+                        <button id="save-edit">Save</button>
+                        <button id="cancel-edit">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

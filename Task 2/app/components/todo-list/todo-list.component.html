@@ -1,0 +1,103 @@
+<div class="filters-panel" [ngClass]="{ 'visible': false, 'hidden': true }">
+  <div class="filters-header">
+    <h2>FILTERS</h2>
+    <button class="close-filters">✕</button>
+  </div>
+  <div class="filters-content">
+    <div class="filter-section">
+      <label>Creation Date</label>
+      <input type="date" [ngModel]="filterDateFrom()" (ngModelChange)="filterDateFrom.set($event)" placeholder="mm/dd/yyyy">
+      <input type="date" [ngModel]="filterDateTo()" (ngModelChange)="filterDateTo.set($event)" placeholder="mm/dd/yyyy">
+    </div>
+    <div class="filter-buttons">
+      <button (click)="applyFilter()" class="btn-apply">APPLY</button>
+      <button (click)="clearFilter()" class="btn-reset">RESET</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" [ngClass]="{ 'visible': false, 'hidden': true }"></div>
+
+<div class="modal" [ngClass]="{ 'visible': showDeleteModal(), 'hidden': !showDeleteModal() }">
+  <div class="modal-content">
+    <h3>Are you sure?</h3>
+    <p>Do you want to remove this todo?</p>
+    <div class="modal-buttons">
+      <button (click)="confirmDelete()" class="btn-confirm">Delete</button>
+      <button (click)="closeDeleteModal()" class="btn-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="todo-list">
+    <div class="controls">
+      <div class="filter-controls">
+        <label>Creation Date</label>
+        <input type="date" [ngModel]="filterDateFrom()" (ngModelChange)="filterDateFrom.set($event)" placeholder="mm/dd/yyyy">
+        <span class="date-separator">-</span>
+        <input type="date" [ngModel]="filterDateTo()" (ngModelChange)="filterDateTo.set($event)" placeholder="mm/dd/yyyy">
+        <button (click)="applyFilter()" class="btn-apply">APPLY</button>
+        <button (click)="clearFilter()" class="btn-reset">RESET</button>
+      </div>
+    </div>
+
+    <div class="todo-headers">
+      <div class="todo-header-name" (click)="toggleSort('description')">
+        Name <span class="sort-indicator">{{ getSortIndicator('description') }}</span>
+      </div>
+      <div class="todo-header-date" (click)="toggleSort('date')">
+        Creation Date <span class="sort-indicator">{{ getSortIndicator('date') }}</span>
+      </div>
+    </div>
+
+    <ul id="todo-items">
+      <li *ngFor="let todo of filteredAndSortedTodos()" class="todo-item" [ngClass]="{ 'completed': todo.completed }">
+        <div class="todo-item-name-column">
+          <input 
+            type="checkbox" 
+            class="todo-checkbox" 
+            [checked]="todo.completed"
+            (change)="toggleTodo(todo)">
+          <span class="todo-icon" (click)="openEditSidebar(todo)">📝</span>
+          <div class="todo-info">
+            <div class="todo-desc">{{ todo.description }}</div>
+          </div>
+        </div>
+        <div class="todo-item-date-column">
+          <div class="todo-date">{{ formatDate(todo.date) }}</div>
+          <button class="delete-btn" (click)="openDeleteModal(todo.id)">🗑️</button>
+        </div>
+      </li>
+      <li *ngIf="filteredAndSortedTodos().length === 0" style="padding: 20px; text-align: center; color: #777;">
+        {{ (filterDateFrom() || filterDateTo()) ? 'No todos found for the selected date range.' : 'No todos yet. Add one above!' }}
+      </li>
+    </ul>
+
+    <div class="add-todo">
+      <input 
+        type="text" 
+        id="new-todo" 
+        [ngModel]="newTodoDescription()"
+        (ngModelChange)="newTodoDescription.set($event)"
+        (keyup.enter)="addTodo()"
+        placeholder="Add a new todo...">
+      <button id="add-todo" (click)="addTodo()">Add</button>
+    </div>
+  </div>
+
+  <div class="edit-sidebar" [ngClass]="{ 'visible': showEditSidebar(), 'hidden': !showEditSidebar() }">
+    <div class="edit-sidebar-header">
+      <div class="edit-buttons">
+        <button (click)="saveEdit()" class="btn-save">💾 SAVE</button>
+        <button (click)="closeEditSidebar()" class="btn-close">✕ CLOSE</button>
+      </div>
+    </div>
+    <div class="edit-sidebar-content">
+      <div class="form-group">
+        <label>Description</label>
+        <textarea [ngModel]="editingDescription()" (ngModelChange)="editingDescription.set($event)" placeholder="Edit todo..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>

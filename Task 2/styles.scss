@@ -1,0 +1,68 @@
+$primary-color: #9C27B0;
+$secondary-color: #E91E63;
+$border-color: #ddd;
+$text-color: #333;
+$light-text: #666;
+$white: white;
+$border-radius: 4px;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0d5f0 0%, #d4c5e8 100%);
+    color: $text-color;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+button, input[type="date"], input[type="text"], textarea {
+    padding: 8px 15px;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+button {
+    background-color: #3498db;
+    color: $white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 500;
+
+    &:hover {
+        background-color: #2980b9;
+    }
+}
+
+.btn-apply {
+    background-color: $primary-color;
+
+    &:hover {
+        background-color: #7b1fa2;
+    }
+}
+
+.btn-reset {
+    background-color: $secondary-color;
+
+    &:hover {
+        background-color: #c2185b;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
